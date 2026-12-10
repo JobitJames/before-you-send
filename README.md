@@ -6,6 +6,8 @@ A Streamlit app that helps an analyst decide whether a monthly sales report is r
 
 `Python` · `SQL` · `DuckDB` · `Streamlit` · Claude API (optional)
 
+**Live demo:** coming soon
+
 ## Why I built it
 
 While preparing a client's monthly sales report, I wanted to make sure the numbers matched the records behind
@@ -78,8 +80,11 @@ python scripts/demo_watcher.py      # Case C on a fake clock: one alert, then on
 ## Privacy
 
 - **The demo and upload modes use no AI.**
-- **Run it locally and your files never leave your PC, unless you choose Claude mode.**
-- **The public deployment can't use Claude.** Claude calls are blocked on the server, even if an API key is present.
+- **Public demo:** files you upload go to the demo server, not to Claude. They are read in memory for your
+  session and are not saved by the app. The public demo can't use Claude: Claude calls are blocked on the
+  server, even if an API key is present.
+- **Run it locally without Claude mode:** your files stay on your PC.
+- **Claude mode (local only, optional):** only the content you preview and approve is sent to Anthropic.
 
 Claude mode runs only on your own computer, with your own Anthropic API key read from that computer's environment.
 There is no key field in the app, and the key is never shown, logged or stored. Before anything is sent, the app
@@ -94,7 +99,7 @@ Requires Python 3.12 or newer (tested on 3.12 and 3.13).
 **Windows (PowerShell)**
 
 ```powershell
-git clone https://github.com/<your-username>/before-you-send.git
+git clone https://github.com/JobitJames/before-you-send.git
 cd before-you-send
 py -m venv .venv
 .venv\Scripts\Activate.ps1
@@ -105,7 +110,7 @@ python -m streamlit run app.py
 **Mac / Linux**
 
 ```bash
-git clone https://github.com/<your-username>/before-you-send.git
+git clone https://github.com/JobitJames/before-you-send.git
 cd before-you-send
 python3 -m venv .venv
 source .venv/bin/activate
