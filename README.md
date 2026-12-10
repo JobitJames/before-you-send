@@ -6,8 +6,6 @@ A Streamlit app that helps an analyst decide whether a monthly sales report is r
 
 `Python` · `SQL` · `DuckDB` · `Streamlit` · Claude API (optional)
 
-![Case B: the totals agree, but a duplicate invoice hides a missing one](docs/screenshots/case-b/recommendation.png)
-
 ## Why I built it
 
 While preparing a client's monthly sales report, I wanted to make sure the numbers matched the records behind
@@ -179,61 +177,26 @@ the rules still make the recommendation.
 
 ### Case A · Publish
 
-Publish: the 20% increase checks out against the close.
-
 ![Case A · Publish: recommendation](docs/screenshots/case-a/recommendation.png)
-
-All five checks pass.
-
 ![Case A · Publish: five checks](docs/screenshots/case-a/five-checks.png)
-
-The report card: May and June invoices and credit notes behind the $120,000 headline.
-
 ![Case A · Publish: report card](docs/screenshots/case-a/report-card.png)
-
-Every file matched to a table without AI, with the columns it used.
-
 ![Case A · Publish: matched files](docs/screenshots/case-a/matched-files.png)
 
 ### Case B · Hold (needs correction)
 
-Hold: the totals agree, but INV-2041 is listed twice and INV-2088 is missing.
-
 ![Case B · Hold (needs correction): recommendation](docs/screenshots/case-b/recommendation.png)
-
-The totals checks pass; the document match (C4) and duplicate scan (C5) fail.
-
 ![Case B · Hold (needs correction): five checks](docs/screenshots/case-b/five-checks.png)
-
-The report card: the same $120,000 headline as Case A.
-
 ![Case B · Hold (needs correction): report card](docs/screenshots/case-b/report-card.png)
-
-Every file matched to a table without AI, with the columns it used.
-
 ![Case B · Hold (needs correction): matched files](docs/screenshots/case-b/matched-files.png)
 
 ### Case C · Needs more evidence
 
-Needs more evidence: the app asks for the June refund register.
-
 ![Case C · Needs more evidence: recommendation](docs/screenshots/case-c/recommendation.png)
-
-Three checks cannot run without the June refund file; none fails.
-
 ![Case C · Needs more evidence: five checks](docs/screenshots/case-c/five-checks.png)
-
-The report card: the June credit notes behind the headline have no source file yet.
-
 ![Case C · Needs more evidence: report card](docs/screenshots/case-c/report-card.png)
-
-Every file matched to a table without AI, including the close coverage and delivery log.
-
 ![Case C · Needs more evidence: matched files](docs/screenshots/case-c/matched-files.png)
 
 ### Month-end watcher
-
-One alert at the cutoff, then one rerun when the June refund register arrives.
 
 ![Month-end watcher](docs/month-end-watcher.png)
 
