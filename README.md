@@ -22,50 +22,19 @@ Each test pack reports net sales rising from $100,000 in May to $120,000 in June
 
 The $100,000 to $120,000 increase checked out. All 12 supporting documents matched the month-end close.
 
-![Case A: Publish](docs/screenshots/case-a/recommendation.png)
-
-<details>
-<summary>More Case A screenshots</summary>
-
-![Case A: report card](docs/screenshots/case-a/report-card.png)
-![Case A: all five checks passed](docs/screenshots/case-a/five-checks.png)
-![Case A: files matched without AI](docs/screenshots/case-a/matched-files.png)
-
-</details>
-
 ### B · Hold (needs correction)
 
 The $120,000 total matched, but a duplicate $5,000 invoice (INV-2041) masked a different missing $5,000 invoice
 (INV-2088). The totals checks pass; the document match and duplicate scan catch it, and the app names both and
 says what to fix in the schedule.
 
-![Case B: C4 and C5 fail while the totals pass](docs/screenshots/case-b/five-checks.png)
-
-<details>
-<summary>More Case B screenshots</summary>
-
-![Case B: report card](docs/screenshots/case-b/report-card.png)
-![Case B: files matched without AI](docs/screenshots/case-b/matched-files.png)
-
-</details>
-
 ### C · Needs more evidence
 
 The June refund register hadn't arrived. The app asked for that specific file and left June net sales unverified.
 A missing file is never treated as zero.
 
-![Case C: Needs more evidence](docs/screenshots/case-c/recommendation.png)
-
-<details>
-<summary>More Case C screenshots</summary>
-
-![Case C: report card](docs/screenshots/case-c/report-card.png)
-![Case C: three checks unavailable, none failed](docs/screenshots/case-c/five-checks.png)
-![Case C: files matched without AI](docs/screenshots/case-c/matched-files.png)
-
-</details>
-
 The packs are in [`tests/fixtures/packs`](tests/fixtures/packs), and each one is a regression test.
+Screenshots of all three are at the [end of this page](#screenshots).
 
 ## How it works
 
@@ -96,8 +65,6 @@ I wrote the release rules that turn those results into a recommendation, evaluat
 | **Month-end watcher** | Watches a month-end folder, flags missing files at the cutoff, and reruns the review when they arrive. | None |
 
 ### Month-end watcher
-
-![The watcher raises one alert at the cutoff and reruns the review when the file arrives](docs/month-end-watcher.png)
 
 - A file counts only after it has stopped changing for 30 seconds, so a half-copied file is never read.
 - At the cutoff it raises one alert per missing file, for example *"June refund register missing. June net sales
@@ -207,6 +174,68 @@ Amounts are CAD before tax. No client data is included.
 I built the app with Claude and defined the review rules myself. All three test cases use fictional data and
 run without AI. The optional Claude mode only turns documents into rows after you approve what is sent;
 the rules still make the recommendation.
+
+## Screenshots
+
+### Case A · Publish
+
+Publish: the 20% increase checks out against the close.
+
+![Case A · Publish: recommendation](docs/screenshots/case-a/recommendation.png)
+
+All five checks pass.
+
+![Case A · Publish: five checks](docs/screenshots/case-a/five-checks.png)
+
+The report card: May and June invoices and credit notes behind the $120,000 headline.
+
+![Case A · Publish: report card](docs/screenshots/case-a/report-card.png)
+
+Every file matched to a table without AI, with the columns it used.
+
+![Case A · Publish: matched files](docs/screenshots/case-a/matched-files.png)
+
+### Case B · Hold (needs correction)
+
+Hold: the totals agree, but INV-2041 is listed twice and INV-2088 is missing.
+
+![Case B · Hold (needs correction): recommendation](docs/screenshots/case-b/recommendation.png)
+
+The totals checks pass; the document match (C4) and duplicate scan (C5) fail.
+
+![Case B · Hold (needs correction): five checks](docs/screenshots/case-b/five-checks.png)
+
+The report card: the same $120,000 headline as Case A.
+
+![Case B · Hold (needs correction): report card](docs/screenshots/case-b/report-card.png)
+
+Every file matched to a table without AI, with the columns it used.
+
+![Case B · Hold (needs correction): matched files](docs/screenshots/case-b/matched-files.png)
+
+### Case C · Needs more evidence
+
+Needs more evidence: the app asks for the June refund register.
+
+![Case C · Needs more evidence: recommendation](docs/screenshots/case-c/recommendation.png)
+
+Three checks cannot run without the June refund file; none fails.
+
+![Case C · Needs more evidence: five checks](docs/screenshots/case-c/five-checks.png)
+
+The report card: the June credit notes behind the headline have no source file yet.
+
+![Case C · Needs more evidence: report card](docs/screenshots/case-c/report-card.png)
+
+Every file matched to a table without AI, including the close coverage and delivery log.
+
+![Case C · Needs more evidence: matched files](docs/screenshots/case-c/matched-files.png)
+
+### Month-end watcher
+
+One alert at the cutoff, then one rerun when the June refund register arrives.
+
+![Month-end watcher](docs/month-end-watcher.png)
 
 ## License
 
