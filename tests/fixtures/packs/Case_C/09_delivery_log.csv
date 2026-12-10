@@ -1,0 +1,5 @@
+batch_id,source,period,status,record_count,covers_from,covers_to
+INV-2026-05,invoices,2026-05,received,4,2026-05-01,2026-05-31
+INV-2026-06,invoices,2026-06,received,5,2026-06-01,2026-06-30
+REF-2026-05,refunds,2026-05,received,1,2026-05-01,2026-05-31
+REF-2026-06,refunds,2026-06,missing,0,,
