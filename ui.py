@@ -145,8 +145,104 @@ def e(s) -> str:
     return html.escape(str(s))
 
 
+FONT_DIR = Path(__file__).resolve().parent / "static" / "fonts"
+FONTS = [("Poppins", 400, "poppins-latin-400-normal"), ("Poppins", 500, "poppins-latin-500-normal"),
+         ("Poppins", 600, "poppins-latin-600-normal"), ("Poppins", 700, "poppins-latin-700-normal"),
+         ("IBM Plex Mono", 400, "ibm-plex-mono-latin-400-normal"), ("IBM Plex Mono", 500, "ibm-plex-mono-latin-500-normal")]
+
+
+@st.cache_resource
+def font_css() -> str:
+    """The fonts inlined, so the look does not depend on .streamlit/config.toml or static file serving.
+    A missing font file falls back to the system font."""
+    import base64
+    out = []
+    for family, weight, name in FONTS:
+        f = FONT_DIR / f"{name}.woff2"
+        if f.exists():
+            out.append(f"@font-face {{ font-family: '{family}'; font-weight: {weight}; font-style: normal; "
+                       f"font-display: swap; src: url(data:font/woff2;base64,{base64.b64encode(f.read_bytes()).decode()}) "
+                       "format('woff2'); }")
+    return "\n".join(out)
+
+
+# The app is designed light. These rules hold even if the theme in .streamlit/config.toml is missing and the
+# visitor's browser prefers dark mode (Streamlit would then draw light text on this white page).
+LIGHT = """
+.stApp, [data-testid="stHeader"], [data-testid="stSidebar"], [data-testid="stBottomBlockContainer"] {
+  color: var(--ink) !important; color-scheme: light; }
+.stApp *:not([data-testid="stIconMaterial"]):not([class*="material-symbols"]):not(code):not(pre):not(pre *) {
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+code, pre, pre *, .stCode * { font-family: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace !important; }
+.stApp { background-color: #fff; }
+[data-testid="stSidebar"] { background: #F7F8FA !important; }
+[data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li,
+[data-testid="stMarkdownContainer"] strong, [data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] *,
+[data-testid="stCheckbox"] label, [data-testid="stCheckbox"] span, .stApp h1, .stApp h2, .stApp h3, .stApp h4,
+[data-testid="stExpander"] summary, [data-testid="stExpander"] summary * { color: var(--ink) !important; }
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * { color: var(--ink-2) !important; }
+[data-testid="stExpander"] details { background: #fff !important; border-color: var(--line) !important; }
+[data-testid="stExpander"] summary:hover * { color: var(--pink) !important; }
+[data-testid="stVerticalBlockBorderWrapper"] { border-color: var(--line) !important; }
+/* top navigation */
+[data-testid="stHeader"] a, [data-testid="stHeader"] a span, [data-testid="stHeader"] button { color: var(--ink-2) !important; }
+[data-testid="stHeader"] a[aria-current="page"], [data-testid="stHeader"] a[aria-current="page"] span { color: var(--ink) !important; }
+[data-testid="stHeader"] a[aria-current="page"] { background: var(--soft) !important; }
+/* inputs */
+[data-baseweb="select"] > div, [data-baseweb="input"], [data-baseweb="input"] input, textarea {
+  background: #fff !important; color: var(--ink) !important; border-color: var(--line) !important; }
+[data-baseweb="select"] *, [data-baseweb="input"] * { color: var(--ink) !important; }
+[data-baseweb="popover"] ul, [data-baseweb="popover"] li, [data-baseweb="menu"] { background: #fff !important; color: var(--ink) !important; }
+[data-baseweb="popover"] li:hover, [data-baseweb="popover"] li[aria-selected="true"] { background: var(--soft) !important; }
+[data-baseweb="checkbox"] > div:first-child, [data-testid="stCheckbox"] [data-baseweb="checkbox"] span { border-color: var(--ink-3); }
+/* file uploader */
+[data-testid="stFileUploaderDropzone"] { background: #fff !important; color: var(--ink) !important; border-color: var(--line) !important; }
+[data-testid="stFileUploaderDropzone"] *, [data-testid="stFileUploaderFile"] *, [data-testid="stFileUploaderDropzoneInstructions"] * {
+  color: var(--ink-2) !important; }
+[data-testid="stFileUploaderDropzone"] button { background: var(--ink) !important; color: #fff !important; border: 0 !important; }
+[data-testid="stFileUploaderDropzone"] button * { color: #fff !important; }
+/* buttons */
+.stApp button[kind="secondary"], .stApp button[data-testid="stBaseButton-secondary"],
+.stApp [data-testid="stDownloadButton"] button { background: #fff !important; color: var(--ink) !important; border: 1px solid var(--line) !important; }
+.stApp button[kind="secondary"] *, .stApp button[data-testid="stBaseButton-secondary"] *,
+.stApp [data-testid="stDownloadButton"] button * { color: var(--ink) !important; }
+.stApp button[kind="primary"], .stApp button[data-testid="stBaseButton-primary"] {
+  background: var(--pink) !important; color: #fff !important; border: 0 !important; }
+.stApp button[kind="primary"] *, .stApp button[data-testid="stBaseButton-primary"] * { color: #fff !important; }
+.stApp button:disabled { opacity: .45; }
+[data-testid="stAlert"] { color: var(--ink) !important; }
+/* dark-browser fallbacks (when the theme file is missing) */
+.stApp [data-testid="stExpander"] summary, .stApp [data-testid="stExpander"] details[open] > summary,
+.stApp [data-testid="stExpanderDetails"] { background: #fff !important; color: var(--ink) !important; }
+.stApp [data-testid="stExpander"] summary:hover { background: var(--soft) !important; }
+.stApp [data-testid="stFileUploaderFile"], .stApp [data-testid="stFileUploaderFile"] > div,
+.stApp section[data-testid="stFileUploader"] ul, .stApp section[data-testid="stFileUploader"] li {
+  background: #fff !important; color: var(--ink) !important; }
+.stApp [data-testid="stFileUploaderFile"] * { color: var(--ink) !important; }
+.stApp [data-testid="stFileUploaderFile"] button, .stApp [data-testid="stFileUploaderDeleteBtn"] button {
+  background: transparent !important; }
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"], .stApp [data-testid="stSelectbox"] [data-baseweb="select"] div,
+.stApp [data-testid="stMultiSelect"] [data-baseweb="select"] div {
+  background-color: #fff !important; color: var(--ink) !important; }
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div { border: 1px solid var(--line) !important; }
+.stApp [data-testid="stSelectbox"] svg, [data-baseweb="select"] svg { fill: var(--ink-2) !important; color: var(--ink-2) !important; }
+[data-baseweb="popover"], [data-baseweb="popover"] > div, [data-baseweb="popover"] [role="listbox"] {
+  background: #fff !important; color: var(--ink) !important; }
+[data-baseweb="popover"] li * { color: var(--ink) !important; }
+.stApp [data-testid="stSelectbox"] div[class*="st-emotion-cache"] { background-color: #fff !important; color: var(--ink) !important; }
+.stApp [data-testid="stSelectbox"] * { color: var(--ink) !important; }
+.stApp [data-testid="stFileChip"] { background: #fff !important; color: var(--ink) !important; border: 1px solid var(--line) !important; }
+.stApp [data-testid="stFileChip"] * { color: var(--ink) !important; }
+.stApp [data-testid="stFileChip"] > div:first-child { background: var(--soft) !important; }
+.stApp [data-testid="stFileUploader"] [data-testid="stBaseButton-minimal"],
+.stApp [data-testid="stFileUploader"] [data-testid="stBaseButton-borderlessIcon"] { background: transparent !important; color: var(--ink-2) !important; }
+.stApp [data-testid="stFileUploader"] [data-testid="stBaseButton-minimal"] *,
+.stApp [data-testid="stFileUploader"] [data-testid="stBaseButton-borderlessIcon"] * { color: var(--ink-2) !important; }
+"""
+
+
 def style() -> None:
-    st.html(CSS)
+    st.html("<style>" + font_css() + LIGHT + "</style>" + CSS)
 
 
 def hero(kicker: str, title: str, lede: str) -> None:

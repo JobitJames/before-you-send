@@ -141,8 +141,9 @@ def sources_cached(files: tuple[tuple[str, bytes], ...]):
 
 def template_page() -> None:
     ui.hero("Upload your files", "Check your own report, no AI needed",
-            "Drop in everything you have: Excel, CSV, PDF, Word or photos. Tables are read on this computer and "
-            "matched to the template. Nothing is sent anywhere.")
+            "Drop in everything you have: Excel, CSV, PDF, Word or photos. Tables are read "
+            + ("on this computer" if settings.is_local() else "on the server, for your session only,")
+            + " and matched to the template. No AI, and nothing is sent to Claude.")
     st.html(
         "<div class='steps'>"
         "<div><div class='k'>Step 1</div><div class='v'>Upload any files</div>"
@@ -163,7 +164,8 @@ def template_page() -> None:
             st.caption(spec["about"])
         st.dataframe(column_guide(), hide_index=True)
 
-    ui.section("Upload", "Read on this computer. Nothing is sent.")
+    ui.section("Upload", "Read on this computer. Nothing is sent." if settings.is_local() else
+               "Read on the demo server for this session only. Nothing is sent to AI.")
     uploaded = st.file_uploader("Your files", type=ANY_TYPES, accept_multiple_files=True,
                                 label_visibility="collapsed", key=f"tpl_files_{st.session_state.get('upload_round', 0)}")
     if uploaded:
