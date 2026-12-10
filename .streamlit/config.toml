@@ -1,0 +1,60 @@
+[server]
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#E5306B"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F5F8"
+textColor = "#0B1B33"
+linkColor = "#E5306B"
+borderColor = "#E3E6EC"
+showWidgetBorder = true
+baseRadius = "10px"
+buttonRadius = "full"
+font = "Poppins, system-ui, sans-serif"
+headingFont = "Poppins, system-ui, sans-serif"
+codeFont = "IBM Plex Mono, ui-monospace, monospace"
+baseFontSize = 15
+redColor = "#D92D50"
+orangeColor = "#B86E00"
+greenColor = "#12805C"
+blueColor = "#2E5AAC"
+grayColor = "#6B7383"
+
+[[theme.fontFaces]]
+family = "Poppins"
+url = "app/static/fonts/poppins-latin-400-normal.woff2"
+weight = 400
+[[theme.fontFaces]]
+family = "Poppins"
+url = "app/static/fonts/poppins-latin-500-normal.woff2"
+weight = 500
+[[theme.fontFaces]]
+family = "Poppins"
+url = "app/static/fonts/poppins-latin-600-normal.woff2"
+weight = 600
+[[theme.fontFaces]]
+family = "Poppins"
+url = "app/static/fonts/poppins-latin-700-normal.woff2"
+weight = 700
+[[theme.fontFaces]]
+family = "IBM Plex Mono"
+url = "app/static/fonts/ibm-plex-mono-latin-400-normal.woff2"
+weight = 400
+[[theme.fontFaces]]
+family = "IBM Plex Mono"
+url = "app/static/fonts/ibm-plex-mono-latin-500-normal.woff2"
+weight = 500
+
+[theme.sidebar]
+backgroundColor = "#F7F8FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0B1B33"
+borderColor = "#E3E6EC"
